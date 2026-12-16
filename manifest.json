@@ -1,0 +1,11 @@
+{
+    "display_name": "自动重试 · 算力重连",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Auto Retry contributors",
+    "version": "1.0.0",
+    "auto_update": false
+}

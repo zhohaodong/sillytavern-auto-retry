@@ -1,0 +1,14 @@
+{
+    "name": "sillytavern-auto-retry",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "SillyTavern 主 API 自动重试扩展",
+    "scripts": {
+        "test": "node --test tests/retry-engine.test.js",
+        "check": "node --check index.js && node --check retry-engine.js"
+    },
+    "engines": {
+        "node": ">=20.3"
+    }
+}
