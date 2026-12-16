@@ -262,9 +262,18 @@ function initialize() {
     });
 
     function positionBall() {
-        const width = Math.max(0, window.innerWidth - ball.offsetWidth - 8);
-        const height = Math.max(0, window.innerHeight - ball.offsetHeight - 8);
-        const position = settings.ballPosition ?? { x: 1, y: Math.max(0, height - 90) / (height || 1) };
+        if (!settings.ballPosition) {
+            ball.style.left = '';
+            ball.style.top = '';
+            ball.style.right = '16px';
+            ball.style.bottom = '96px';
+            return;
+        }
+        const width = Math.max(0, window.innerWidth - (ball.offsetWidth || 52) - 8);
+        const height = Math.max(0, window.innerHeight - (ball.offsetHeight || 52) - 8);
+        const position = settings.ballPosition;
+        ball.style.right = 'auto';
+        ball.style.bottom = 'auto';
         ball.style.left = `${4 + position.x * width}px`;
         ball.style.top = `${4 + position.y * height}px`;
     }
@@ -334,19 +343,6 @@ function initialize() {
                 globalThis.toastr.success('重试后已成功生成', '自动重试');
             }
         });
-    }
-
-    const extensionsSettings = document.getElementById('extensions_settings');
-    if (extensionsSettings) {
-        const entry = document.createElement('div');
-        entry.className = 'ar-extension-entry';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'menu_button';
-        button.textContent = '自动重试 · 打开设置';
-        button.addEventListener('click', () => setOpen(true));
-        entry.append(button);
-        extensionsSettings.append(entry);
     }
 
     fillSettings();
