@@ -7,6 +7,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     jitter: true,
     retryServerErrors: true,
     notifyOnRecovery: true,
+    hideBall: false,
     ballPosition: null,
 });
 
@@ -25,7 +26,7 @@ function boundedNumber(value, fallback, minimum, maximum) {
 export function normalizeSettings(value) {
     value ??= {};
     const settings = { ...DEFAULT_SETTINGS };
-    for (const key of ['enabled', 'exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery']) {
+    for (const key of ['enabled', 'exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery', 'hideBall']) {
         if (typeof value[key] === 'boolean') settings[key] = value[key];
     }
     settings.maxRetries = Math.floor(boundedNumber(value.maxRetries, 10, 0, 100));

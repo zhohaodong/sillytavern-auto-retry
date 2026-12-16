@@ -50,6 +50,7 @@ function initialize() {
                     <label class="ar-check"><input id="ar-jitter" type="checkbox">等待时增加 0–20% 随机延迟</label>
                     <label class="ar-check"><input id="ar-retryServerErrors" type="checkbox">同时重试 502、503、504 错误</label>
                     <label class="ar-check"><input id="ar-notifyOnRecovery" type="checkbox">重试成功并收到回复后弹出酒馆通知</label>
+                    <label class="ar-check"><input id="ar-hideBall" type="checkbox">隐藏屏幕上的悬浮球</label>
                     <p class="ar-help">只自动重试限流和临时服务错误。格式、参数、权限等错误不会重试。上游要求的等待时间优先。</p>
                     <div class="ar-actions"><button class="ar-button ar-primary" type="submit">保存设置</button><span id="ar-save-status" role="status"></span></div>
                 </form>
@@ -215,7 +216,7 @@ function initialize() {
         for (const key of ['maxRetries', 'delayMs', 'maxDelayMs']) {
             select(key).value = key.endsWith('Ms') ? settings[key] / 1000 : settings[key];
         }
-        for (const key of ['exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery']) select(key).checked = settings[key];
+        for (const key of ['exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery', 'hideBall']) select(key).checked = settings[key];
         select('max-delay-field').hidden = !settings.exponentialBackoff;
     }
 
@@ -234,8 +235,9 @@ function initialize() {
         for (const key of ['maxRetries', 'delayMs', 'maxDelayMs']) {
             next[key] = Number(select(key).value) * (key.endsWith('Ms') ? 1000 : 1);
         }
-        for (const key of ['exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery']) next[key] = select(key).checked;
+        for (const key of ['exponentialBackoff', 'jitter', 'retryServerErrors', 'notifyOnRecovery', 'hideBall']) next[key] = select(key).checked;
         Object.assign(settings, normalizeSettings(next));
+        ball.hidden = settings.hideBall;
         saveSettings();
         fillSettings();
         select('save-status').textContent = '已保存';
@@ -322,6 +324,21 @@ function initialize() {
         positionBall();
         saveSettings();
     });
+
+    const extensionsSettings = document.getElementById('extensions_settings');
+    if (extensionsSettings) {
+        const entry = document.createElement('div');
+        entry.className = 'ar-extension-entry';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ar-open-settings';
+        button.textContent = '自动重试设置';
+        button.setAttribute('aria-controls', 'ar-panel');
+        button.addEventListener('click', () => setOpen(true));
+        entry.append(button);
+        extensionsSettings.append(entry);
+    }
+
     window.addEventListener('resize', positionBall);
     window.addEventListener('pagehide', () => { engine.cancelAll(); flushHistory(); });
     context.eventSource.on(context.eventTypes.GENERATION_STOPPED, () => {
@@ -346,6 +363,7 @@ function initialize() {
     }
 
     fillSettings();
+    ball.hidden = settings.hideBall;
     positionBall();
     renderStatus();
     setInterval(() => {

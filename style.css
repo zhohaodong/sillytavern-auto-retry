@@ -110,6 +110,36 @@
 #ar-root .ar-record-cancelled { border-color: #9197a5; }
 #ar-root .ar-empty { font-size: 12px; color: var(--ar-muted); text-align: center; padding: 16px; }
 #ar-root .ar-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px; border-top: 1px solid var(--ar-border); padding-top: 12px; font-size: 10px; color: var(--ar-muted); line-height: 1.6; }
+.ar-extension-entry {
+    display: block;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    margin: 10px 0;
+    flex: 0 0 auto;
+    writing-mode: horizontal-tb !important;
+}
+.ar-extension-entry > .ar-open-settings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 1px solid var(--SmartThemeBorderColor, #ffffff30);
+    border-radius: 8px;
+    background: var(--SmartThemeBlurTintColor, #252d49);
+    color: var(--SmartThemeBodyColor, #edf0f7);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+}
+.ar-extension-entry > .ar-open-settings:hover { filter: brightness(1.15); }
+.ar-extension-entry > .ar-open-settings:focus-visible { outline: 2px solid #a3b8ff; outline-offset: 2px; }
 @keyframes ar-rotate { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #ar-root[data-state="busy"] #ar-ball svg { animation: none; } }
 @media (max-width: 480px) {
